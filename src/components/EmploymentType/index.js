@@ -1,3 +1,5 @@
+import './index.css'
+
 const EmploymentType = props => {
   const {employmentTypeDetails, clickCheckbox} = props
   const {label, employmentTypeId} = employmentTypeDetails
@@ -5,9 +7,17 @@ const EmploymentType = props => {
     clickCheckbox(employmentTypeId)
   }
   return (
-    <li>
-      <input type="checkbox" id={employmentTypeId} onClick={onClickCheckbox} />
-      <label htmlFor={employmentTypeId}> {label} </label>
+    <li className="employment-type-item">
+      <input
+        type="checkbox"
+        id={employmentTypeId}
+        className="employment-type-checkbox"
+        onClick={onClickCheckbox}
+      />
+      <label htmlFor={employmentTypeId} className="employment-type-label">
+        {' '}
+        {label}{' '}
+      </label>
     </li>
   )
 }

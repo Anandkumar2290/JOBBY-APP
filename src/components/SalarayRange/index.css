@@ -1,0 +1,56 @@
+.salary-range-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+  list-style: none;
+}
+
+.salary-range-radio {
+  width: 18px;
+  height: 18px;
+  margin-right: 12px;
+  cursor: pointer;
+  accent-color: #4f46e5;
+}
+
+.salary-range-label {
+  color: #1e293b;
+  font-family: 'Roboto';
+  font-size: 16px;
+  font-weight: 400;
+  cursor: pointer;
+  margin: 0;
+  transition: color 0.3s ease;
+}
+
+.salary-range-label:hover {
+  color: #4f46e5;
+}
+
+@media (max-width: 768px) {
+  .salary-range-radio {
+    width: 16px;
+    height: 16px;
+    margin-right: 10px;
+  }
+
+  .salary-range-label {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 576px) {
+  .salary-range-item {
+    margin-bottom: 10px;
+  }
+
+  .salary-range-radio {
+    width: 14px;
+    height: 14px;
+    margin-right: 8px;
+  }
+
+  .salary-range-label {
+    font-size: 13px;
+  }
+}

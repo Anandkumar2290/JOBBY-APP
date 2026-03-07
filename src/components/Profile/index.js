@@ -3,6 +3,8 @@ import Cookies from 'js-cookie'
 import Loader from 'react-loader-spinner'
 import {Link} from 'react-router-dom'
 
+import './index.css'
+
 const apiStatusConstants = {
   initial: 'INITIAL',
   success: 'SUCCESS',
@@ -50,24 +52,32 @@ class Profile extends Component {
     const {profileDetails} = this.state
     const {name, profileImageUrl, shortBio} = profileDetails
     return (
-      <div>
-        <img src={profileImageUrl} alt='profile' />
-        <h1> {name} </h1>
-        <p> {shortBio} </p>
+      <div className="profile-container">
+        <img src={profileImageUrl} alt="profile" className="profile-image" />
+        <h1 className="profile-name"> {name} </h1>
+        <p className="profile-bio"> {shortBio} </p>
       </div>
     )
   }
 
   renderLoader = () => (
-    <div className='loader-container' data-testid='loader'>
-      <Loader type='ThreeDots' color='#ffffff' height='50' width='50' />
+    <div className="profile-loader-container" data-testid="loader">
+      <Loader type="ThreeDots" color="#ffffff" height="50" width="50" />
     </div>
   )
 
   renderProfileFailureView = () => (
-    <div>
-      <Link to='/jobs'>
-        <button type='button'> Retry </button>
+    <div className="profile-failure-container">
+      <img
+        src="https://assets.ccbp.in/frontend/react-js/failure-img.png"
+        alt="failure view"
+        className="profile-failure-image"
+      />
+      <p className="profile-failure-text">Profile fetch failed</p>
+      <Link to="/jobs">
+        <button type="button" className="profile-retry-button">
+          Retry
+        </button>
       </Link>
     </div>
   )

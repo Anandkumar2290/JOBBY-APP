@@ -1,0 +1,56 @@
+.employment-type-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+  list-style: none;
+}
+
+.employment-type-checkbox {
+  width: 18px;
+  height: 18px;
+  margin-right: 12px;
+  cursor: pointer;
+  accent-color: #4f46e5;
+}
+
+.employment-type-label {
+  color: #1e293b;
+  font-family: 'Roboto';
+  font-size: 16px;
+  font-weight: 400;
+  cursor: pointer;
+  margin: 0;
+  transition: color 0.3s ease;
+}
+
+.employment-type-label:hover {
+  color: #4f46e5;
+}
+
+@media (max-width: 768px) {
+  .employment-type-checkbox {
+    width: 16px;
+    height: 16px;
+    margin-right: 10px;
+  }
+
+  .employment-type-label {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 576px) {
+  .employment-type-item {
+    margin-bottom: 10px;
+  }
+
+  .employment-type-checkbox {
+    width: 14px;
+    height: 14px;
+    margin-right: 8px;
+  }
+
+  .employment-type-label {
+    font-size: 13px;
+  }
+}

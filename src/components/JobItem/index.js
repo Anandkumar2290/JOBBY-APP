@@ -9,6 +9,8 @@ import Header from '../Header'
 import SkillItem from '../SkillItem'
 import SimilarJobItem from '../SimilarJobItem'
 
+import './index.css'
+
 const apiStatusConstants = {
   initial: 'INITIAL',
   success: 'SUCCESS',
@@ -83,7 +85,7 @@ class JobItem extends Component {
     const {jobData} = this.state
     const {similarJobs} = jobData
     return (
-      <ul>
+      <ul className="similar-jobs-list">
         {similarJobs.map(eachJob => (
           <SimilarJobItem key={eachJob.id} similarJobDetails={eachJob} />
         ))}
@@ -108,60 +110,81 @@ class JobItem extends Component {
     } = jobDetails
     const {description, imageUrl} = lifeAtCompany
     return (
-      <div>
-        <div>
-          <div>
-            <img src={companyLogoUrl} alt="job details company logo" />
-            <div>
-              <h1> {title} </h1>
-              <div>
-                <FaStar />
-                <p> {rating} </p>
+      <div className="job-item-container">
+        <div className="job-item-content">
+          <div className="job-details-container">
+            <div className="job-details-header">
+              <img
+                src={companyLogoUrl}
+                alt="job details company logo"
+                className="job-company-logo"
+              />
+              <div className="job-title-section">
+                <h1 className="job-details-title"> {title} </h1>
+                <div className="job-rating-container">
+                  <FaStar className="job-rating-icon" />
+                  <p className="job-rating-text"> {rating} </p>
+                </div>
               </div>
             </div>
-          </div>
-          <div>
-            <div>
-              <div>
-                <BiLocationPlus />
-                <p> {location} </p>
+            <div className="job-details-middle">
+              <div className="job-details-info">
+                <div className="job-detail-item">
+                  <BiLocationPlus className="job-detail-icon" />
+                  <p className="job-detail-text"> {location} </p>
+                </div>
+                <div className="job-detail-item">
+                  <BsBriefcaseFill className="job-detail-icon" />
+                  <p className="job-detail-text"> {employmentType} </p>
+                </div>
               </div>
               <div>
-                <BsBriefcaseFill />
-                <p> {employmentType} </p>
+                <p className="job-package"> {packagePerAnnum} </p>
               </div>
             </div>
+            <hr className="job-details-divider" />
             <div>
-              <p> {packagePerAnnum} </p>
+              <div className="description-header">
+                <h1 className="description-heading"> Description </h1>
+                <a
+                  href={companyWebsiteUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="visit-link"
+                >
+                  {' '}
+                  Visit{' '}
+                </a>
+              </div>
+              <p className="job-description"> {jobDescription} </p>
+            </div>
+            <h1 className="skills-heading"> Skills </h1>
+            <ul className="skills-list">
+              {skills.map(eachSkill => (
+                <SkillItem key={eachSkill.name} skillDetails={eachSkill} />
+              ))}
+            </ul>
+            <h1 className="life-at-company-heading"> Life at Company </h1>
+            <div className="life-at-company-content">
+              <p className="life-at-company-description"> {description} </p>
+              <img
+                src={imageUrl}
+                alt="life at company"
+                className="life-at-company-image"
+              />
             </div>
           </div>
-          <hr />
-          <div>
-            <div>
-              <h1> Description </h1>
-              <a href={companyWebsiteUrl}> Visit </a>
-            </div>
-            <p> {jobDescription} </p>
-          </div>
-          <h1> Skills </h1>
-          <ul>
-            {skills.map(eachSkill => (
-              <SkillItem key={eachSkill.name} skillDetails={eachSkill} />
-            ))}
-          </ul>
-          <h1> Life at Company </h1>
-          <div>
-            <p> {description} </p>
-            <img src={imageUrl} alt="life at company" />
+          <div className="similar-jobs-section">
+            <h1 className="similar-jobs-heading"> Similar Jobs </h1>
+            {this.renderSimilarJobs()}
           </div>
         </div>
-        <div>{this.renderSimilarJobs()}</div>
       </div>
     )
   }
 
   renderLoadingView = () => (
-    <div className="loader-container" data-testid="loader">
+    <div className="job-item-loader-container" data-testid="loader">
       <Loader type="ThreeDots" color="#ffffff" height="50" width="50" />
     </div>
   )
@@ -171,15 +194,25 @@ class JobItem extends Component {
     const {params} = match
     const {id} = params
     return (
-      <div>
+      <div className="job-item-failure-container">
         <img
           src="https://assets.ccbp.in/frontend/react-js/failure-img.png"
           alt="failure view"
+          className="job-item-failure-image"
         />
-        <h1> Oops! Something Went Wrong </h1>
-        <p> We cannot seem to find the page you are looking for. </p>
+        <h1 className="job-item-failure-heading">
+          {' '}
+          Oops! Something Went Wrong{' '}
+        </h1>
+        <p className="job-item-failure-description">
+          {' '}
+          We cannot seem to find the page you are looking for.{' '}
+        </p>
         <Link to={`/jobs/${id}`}>
-          <button type="button"> Retry </button>
+          <button type="button" className="job-item-retry-button">
+            {' '}
+            Retry{' '}
+          </button>
         </Link>
       </div>
     )

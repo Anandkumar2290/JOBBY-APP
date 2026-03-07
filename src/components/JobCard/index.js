@@ -3,6 +3,8 @@ import {BsBriefcaseFill} from 'react-icons/bs'
 import {BiLocationPlus} from 'react-icons/bi'
 import {Link} from 'react-router-dom'
 
+import './index.css'
+
 const JobCard = props => {
   const {jobDetails} = props
   const {
@@ -16,37 +18,41 @@ const JobCard = props => {
     title,
   } = jobDetails
   return (
-    <Link to={`/jobs/${id}`}>
-      <li>
-        <div>
-          <img src={companyLogoUrl} alt="company logo" />
-          <div>
-            <h1> {title} </h1>
-            <div>
-              <FaStar />
-              <p> {rating} </p>
+    <Link to={`/jobs/${id}`} className="job-card-link">
+      <li className="job-card-item">
+        <div className="job-card-header">
+          <img
+            src={companyLogoUrl}
+            alt="company logo"
+            className="company-logo"
+          />
+          <div className="job-title-section">
+            <h1 className="job-title"> {title} </h1>
+            <div className="rating-container">
+              <FaStar className="rating-icon" />
+              <p className="rating-text"> {rating} </p>
             </div>
           </div>
         </div>
-        <div>
-          <div>
-            <div>
-              <BiLocationPlus />
-              <p> {location} </p>
+        <div className="job-card-middle">
+          <div className="job-details-container">
+            <div className="job-detail-item">
+              <BiLocationPlus className="job-detail-icon" />
+              <p className="job-detail-text"> {location} </p>
             </div>
-            <div>
-              <BsBriefcaseFill />
-              <p> {employmentType} </p>
+            <div className="job-detail-item">
+              <BsBriefcaseFill className="job-detail-icon" />
+              <p className="job-detail-text"> {employmentType} </p>
             </div>
           </div>
           <div>
-            <p> {packagePerAnnum} </p>
+            <p className="job-package"> {packagePerAnnum} </p>
           </div>
         </div>
-        <hr />
-        <div>
-          <h1> Description </h1>
-          <p> {jobDescription} </p>
+        <hr className="job-card-divider" />
+        <div className="job-description-section">
+          <h1 className="description-heading"> Description </h1>
+          <p className="description-text"> {jobDescription} </p>
         </div>
       </li>
     </Link>

@@ -5,11 +5,18 @@ import Cookies from 'js-cookie'
 import './index.css'
 
 const Header = props => {
+  const {location} = props
+  const {pathname} = location
+
   const onClickLogout = () => {
     Cookies.remove('jwt_token')
     const {history} = props
     history.replace('/login')
   }
+
+  const getActiveTabClassName = path =>
+    pathname === path ? 'nav-link active' : 'nav-link'
+
   return (
     <nav className="nav-header">
       <div className="nav-content">
@@ -23,10 +30,10 @@ const Header = props => {
               />
             </li>
           </Link>
-          <Link to="/" className="nav-link">
+          <Link to="/" className={getActiveTabClassName('/')}>
             <li>Home</li>
           </Link>
-          <Link to="/jobs" className="nav-link">
+          <Link to="/jobs" className={getActiveTabClassName('/jobs')}>
             <li>Jobs</li>
           </Link>
         </ul>

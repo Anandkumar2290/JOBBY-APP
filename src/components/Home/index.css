@@ -1,0 +1,121 @@
+.home-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: #f8fafc;
+  background-image: url('https://assets.ccbp.in/frontend/react-js/home-lg-bg.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding-top: 80px;
+}
+
+.home-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 60px 80px;
+  max-width: 1200px;
+  margin: 0 auto;
+  flex-grow: 1;
+}
+
+.home-heading {
+  color: #ffffff;
+  font-family: 'Roboto';
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0 0 24px 0;
+  max-width: 600px;
+}
+
+.home-description {
+  color: #ffffff;
+  font-family: 'Roboto';
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.5;
+  margin: 0 0 32px 0;
+  max-width: 500px;
+  opacity: 0.9;
+}
+
+.shop-now-button {
+  background-color: #4f46e5;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 16px 32px;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  display: inline-block;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+}
+
+.shop-now-button:hover {
+  background-color: #6366f1;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(79, 70, 229, 0.4);
+}
+
+.shop-now-button:active {
+  transform: translateY(0);
+}
+
+@media (max-width: 768px) {
+  .home-container {
+    background-image: url('https://assets.ccbp.in/frontend/react-js/home-sm-bg.png');
+    padding-top: 70px;
+  }
+
+  .home-content {
+    padding: 40px 30px;
+    align-items: center;
+    text-align: center;
+  }
+
+  .home-heading {
+    font-size: 32px;
+    max-width: 100%;
+    text-align: center;
+  }
+
+  .home-description {
+    font-size: 16px;
+    max-width: 100%;
+    text-align: center;
+  }
+
+  .shop-now-button {
+    font-size: 16px;
+    padding: 12px 24px;
+  }
+}
+
+@media (max-width: 576px) {
+  .home-container {
+    padding-top: 60px;
+  }
+
+  .home-content {
+    padding: 30px 20px;
+  }
+
+  .home-heading {
+    font-size: 28px;
+  }
+
+  .home-description {
+    font-size: 14px;
+  }
+
+  .shop-now-button {
+    font-size: 14px;
+    padding: 10px 20px;
+  }
+}

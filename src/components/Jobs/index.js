@@ -8,6 +8,8 @@ import Header from '../Header'
 import Profile from '../Profile'
 import JobCard from '../JobCard'
 
+import './index.css'
+
 const employmentTypesList = [
   {
     label: 'Full Time',
@@ -139,24 +141,60 @@ class Jobs extends Component {
   )
 
   renderJobsFailureView = () => (
-    <div>
+    <div className="failure-view-container">
       <img
-        src="https://assets.ccbp.in/frontend/react-js/no-jobs-img.png"
-        alt="no jobs"
+        src="https://assets.ccbp.in/frontend/react-js/failure-img.png"
+        alt="failure view"
+        className="failure-view-image"
       />
-      <p> No Jobs Found </p>
-      <p> We could not any jobs. Try other filters. </p>
+      <h1 className="failure-view-heading">Oops! Something Went Wrong</h1>
+      <p className="failure-view-description">
+        We cannot seem to find the page you are looking for.
+      </p>
+      <button type="button" className="retry-button" onClick={this.getJobs}>
+        Retry
+      </button>
     </div>
   )
 
   renderJobsList = () => {
     const {jobsList} = this.state
+    if (jobsList.length === 0) {
+      return (
+        <div className="no-jobs-container">
+          <img
+            src="https://assets.ccbp.in/frontend/react-js/no-jobs-img.png"
+            alt="no jobs"
+            className="no-jobs-image"
+          />
+          <h1 className="no-jobs-heading">No Jobs Found</h1>
+          <p className="no-jobs-description">
+            We could not find any jobs. Try other filters or search keywords.
+          </p>
+        </div>
+      )
+    }
     return (
-      <ul>
-        {jobsList.map(eachJob => (
-          <JobCard key={eachJob.id} jobDetails={eachJob} />
-        ))}
-      </ul>
+      <>
+        <div className="jobs-list-header">
+          <p className="jobs-count">Found {jobsList.length} jobs</p>
+          <div className="sort-container">
+            <label className="sort-label" htmlFor="sortSelect">
+              Sort by:
+            </label>
+            <select id="sortSelect" className="sort-select">
+              <option value="relevance">Relevance</option>
+              <option value="latest">Latest</option>
+              <option value="salary">Salary</option>
+            </select>
+          </div>
+        </div>
+        <ul className="jobs-list">
+          {jobsList.map(eachJob => (
+            <JobCard key={eachJob.id} jobDetails={eachJob} />
+          ))}
+        </ul>
+      </>
     )
   }
 
@@ -178,38 +216,51 @@ class Jobs extends Component {
     return (
       <>
         <Header />
-        <div>
-          <div>
+        <div className="jobs-container">
+          <div className="jobs-sidebar">
             <Profile />
-            <hr />
-            <h1> Type of Employment </h1>
-            <ul>
-              {employmentTypesList.map(eachType => (
-                <EmploymentType
-                  key={eachType.employmentTypeId}
-                  employmentTypeDetails={eachType}
-                  clickCheckbox={this.clickCheckbox}
-                />
-              ))}
-            </ul>
-            <hr />
-            <h1> Salary Range </h1>
-            <ul>
-              {salaryRangesList.map(eachRange => (
-                <SalarayRange
-                  key={eachRange.salaryRangeId}
-                  salaryRangeDetails={eachRange}
-                  changeSalaryRange={this.changeSalaryRange}
-                />
-              ))}
-            </ul>
+            <hr className="horizontal-line" />
+            <div className="filter-section">
+              <h1 className="section-heading"> Type of Employment </h1>
+              <ul className="filter-list">
+                {employmentTypesList.map(eachType => (
+                  <EmploymentType
+                    key={eachType.employmentTypeId}
+                    employmentTypeDetails={eachType}
+                    clickCheckbox={this.clickCheckbox}
+                  />
+                ))}
+              </ul>
+            </div>
+            <hr className="horizontal-line" />
+            <div className="filter-section">
+              <h1 className="section-heading"> Salary Range </h1>
+              <ul className="filter-list">
+                {salaryRangesList.map(eachRange => (
+                  <SalarayRange
+                    key={eachRange.salaryRangeId}
+                    salaryRangeDetails={eachRange}
+                    changeSalaryRange={this.changeSalaryRange}
+                  />
+                ))}
+              </ul>
+            </div>
           </div>
-          <div>
-            <div>
-              <input type="search" id="searchInputElement" />
+          <div className="jobs-content">
+            <div className="content-header">
+              <h1 className="content-title">All Jobs</h1>
+            </div>
+            <div className="search-container">
+              <input
+                type="search"
+                id="searchInputElement"
+                className="search-input"
+                placeholder="Search jobs by title..."
+              />
               <button
                 type="button"
                 data-testid="searchButton"
+                className="search-button"
                 onClick={this.onClickSearchBtn}
               >
                 <BsSearch className="search-icon" />
